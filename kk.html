@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise Awaits</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:#080277;
+}
+
+.card{
+    background:white;
+    padding:50px;
+    border-radius:24px;
+    color:#333;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    animation:pop 0.8s ease;
+    max-width:700px;
+    margin:20px;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+h1{
+    font-size:3rem;
+    color:#080075;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.8rem;
+    font-weight:bold;
+    line-height:1.5;
+}
+
+.highlight{
+    color:#000000;
+}
+
+.arrow{
+    margin-top:20px;
+    font-size:1.5rem;
+    font-weight:bold;
+    color:#06016d;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0.4;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎉 Thanks for Scanning!! 🎉</h1>
+
+    <p>
+        Your Surprise Awaits<br>
+        <span class="highlight">Behind You</span>
+    </p>
+
+    <div class="arrow">
+        TURN AROUND 
+    </div>
+</div>
+<script>
+function launchCelebration() {
+
+    // Mega opening burst
+    confetti({
+        particleCount: 300,
+        spread: 180,
+        startVelocity: 45,
+        origin: { y: 0.6 }
+    });
+
+    // Left cannon
+    confetti({
+        particleCount: 120,
+        angle: 60,
+        spread: 70,
+        origin: { x: 0, y: 0.8 }
+    });
+
+    // Right cannon
+    confetti({
+        particleCount: 120,
+        angle: 120,
+        spread: 70,
+        origin: { x: 1, y: 0.8 }
+    });
+
+    // Continuous celebration pops
+    setInterval(() => {
+        confetti({
+            particleCount: 35,
+            spread: 80,
+            startVelocity: 25,
+            scalar: 0.9,
+            origin: {
+                x: Math.random(),
+                y: Math.random() * 0.5
+            }
+        });
+    }, 800);
+
+    // Mini fireworks
+    setInterval(() => {
+        confetti({
+            particleCount: 60,
+            spread: 120,
+            startVelocity: 35,
+            origin: {
+                x: Math.random(),
+                y: Math.random() * 0.4
+            }
+        });
+    }, 2500);
+}
+
+launchCelebration();
+</script>
+
+</body>
+</html>
